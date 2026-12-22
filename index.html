@@ -3,68 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather broadcast</title>
+    <meta name="description" content="A simple weather app. Search any city to see the current weather and a 7-day forecast.">
+    <title>Weather Broadcast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div id="body">
-        <h2>Weather Broadcast</h2>
-        <div id="bar">
-           <div class="search-box"> <input id="city-input" type="text" placeholder="Search city">
-            <button id="search-button">⌕</button>
+    <main class="app">
+        <h1 class="title">Weather Broadcast</h1>
+
+        <form id="search-form" class="search" role="search">
+            <label for="city-input" class="visually-hidden">City name</label>
+            <input id="city-input" type="text" placeholder="Search city" autocomplete="off">
+            <button id="search-button" class="primary-button" type="submit" aria-label="Search">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+            </button>
+            <button id="location-button" class="secondary-button" type="button" aria-label="Use my location" title="Use my location">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="12" cy="12" r="8"></circle>
+                    <path d="M12 1v3M12 20v3M1 12h3M20 12h3"></path>
+                </svg>
+            </button>
+        </form>
+
+        <div id="recent" class="recent" hidden>
+            <span class="recent-label">Recent</span>
+            <div id="recent-list" class="recent-list"></div>
+            <button id="clear-recent" class="link-button" type="button">Clear</button>
         </div>
-        </div>
-        <div id="container">
-            <div class="image">
-                <div class="image">
 
-    <img src="./images/day_clear.png" alt="clear weather image">
+        <p id="status" class="status" role="status" aria-live="polite">Search for a city to see the weather.</p>
 
-    <img src="./images/cloudy.png" alt="cloudy weather image">
-
-    <img src="./images/fog.png" alt="fog weather image">
-
-    <img src="./images/rain.png" alt="rain image">
-
-    <img src="./images/day_rain.png" alt="rain showers image">
-
-    <img src="./images/snow.png" alt="snow image">
-
-    <img src="./images/rain_thunder.png" alt="thunderstorm image">
-
-    <img src="./images/night_half_moon_clear.png" alt="clear night image">
-
-</div>
-            </div>
-        </div>
-        <div id="weather">
-            <div id="city">
-                <h3>City</h3>
-                <span id="city-name"></span>
-            </div>
-            <div id="temperature">
-                <h3>Temperature</h3>
-                <span id="temperature-value"></span>
-            </div>
-            <div id="weather-condition">
-                <h3>Weather Condition</h3>
-                <span id="weather-value"></span>
-            </div>
-            <div id="main">
-                <div id="humidity">
-                    <h3>Humidity</h3>
-                    <span id="humidity-value"></span>
+        <div id="result" hidden>
+            <section class="card">
+                <div class="card-top">
+                    <div class="unit-toggle" role="group" aria-label="Temperature unit">
+                        <button type="button" data-unit="c" aria-pressed="true" class="active">°C</button>
+                        <button type="button" data-unit="f" aria-pressed="false">°F</button>
+                    </div>
                 </div>
-                <div id="wind">
-                    <h3>Wind</h3>
-                    <span id="wind-value"></span>
+
+                <div class="icon-wrap">
+                    <img id="weather-icon" src="./images/cloudy.png" alt="">
                 </div>
+
+                <h2 id="city-name" class="city"></h2>
+                <p id="temperature-value" class="temperature"></p>
+                <p id="weather-value" class="condition"></p>
+                <p id="high-low-value" class="high-low"></p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <h3>Feels like</h3>
+                        <p id="feels-like-value"></p>
+                    </div>
+                    <div class="stat">
+                        <h3>Humidity</h3>
+                        <p id="humidity-value"></p>
+                    </div>
+                    <div class="stat">
+                        <h3>Wind</h3>
+                        <p id="wind-value"></p>
+                    </div>
                 </div>
-            </div>
-           
-            
+            </section>
+
+            <section class="card forecast">
+                <h3 class="forecast-title">7-day forecast</h3>
+                <ul id="forecast-list" class="forecast-list"></ul>
+            </section>
         </div>
-    </div> 
+
+        <p class="credit">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+    </main>
+
     <script src="code.js"></script>
 </body>
 </html>
